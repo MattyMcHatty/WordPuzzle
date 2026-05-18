@@ -1,0 +1,31 @@
+.tile {
+  width: 64px;
+  height: 64px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 24px;
+  font-weight: bold;
+  background-color: var(--color-tile-bg);
+  color: var(--color-tile-text);
+  user-select: none;
+  cursor: default;
+  transform: translateY(0);
+  box-shadow: none;
+  transition: transform 0.1s, box-shadow 0.1s;
+
+  &.selected {
+    border-color: var(--color-selected-border);
+    background-color: var(--color-selected-bg);
+    color: var(--color-selected-text);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 0 var(--color-selected-shadow);
+  }
+
+  &.active {
+    cursor: pointer;
+  }
+}

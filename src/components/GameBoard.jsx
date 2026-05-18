@@ -1,8 +1,9 @@
+import styles from './GameBoard.module.scss'
 import LetterTile from './LetterTile'
 
-export default function GameBoard({ grid, typedIndices, gameActive, onLetterClick, allUsed, theme }) {
+export default function GameBoard({ grid, typedIndices, gameActive, onLetterClick, allUsed }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 64px)', gap: '8px' }}>
+    <div className={styles.grid}>
       {grid.map((letter, i) => (
         <LetterTile
           key={i}
@@ -10,7 +11,6 @@ export default function GameBoard({ grid, typedIndices, gameActive, onLetterClic
           isUsed={allUsed || typedIndices.includes(i)}
           isActive={gameActive}
           onClick={() => onLetterClick(i)}
-          theme={theme}
         />
       ))}
     </div>

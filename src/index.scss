@@ -1,0 +1,90 @@
+:root {
+  --color-bg: #ffffff;
+  --color-text: #111111;
+  --color-text-muted: #9ca3af;
+  --color-border: #e5e7eb;
+  --color-tile-bg: #1a1a1a;
+  --color-tile-text: #ffffff;
+  --color-selected-bg: #bfdbfe;
+  --color-selected-text: #1e3a5f;
+  --color-selected-border: #93c5fd;
+  --color-selected-shadow: #3b82f6;
+  --color-modal-bg: #ffffff;
+  --color-modal-overlay: rgba(0, 0, 0, 0.6);
+  --color-tag-bg: #f0fdf4;
+  --color-tag-border: #86efac;
+  --color-tag-text: #166534;
+  --color-overlay-bg: rgba(59, 130, 246, 0.45);
+  --color-submit-bg: #3b82f6;
+}
+
+[data-theme='dark'] {
+  --color-bg: #111827;
+  --color-text: #f9fafb;
+  --color-text-muted: #6b7280;
+  --color-border: #374151;
+  --color-tile-bg: #1f2937;
+  --color-tile-text: #f9fafb;
+  --color-selected-bg: #1d4ed8;
+  --color-selected-text: #eff6ff;
+  --color-selected-border: #3b82f6;
+  --color-selected-shadow: #1e40af;
+  --color-modal-bg: #1f2937;
+  --color-modal-overlay: rgba(0, 0, 0, 0.75);
+  --color-tag-bg: #14532d;
+  --color-tag-border: #166534;
+  --color-tag-text: #86efac;
+}
+
+[data-game='elongame'] {
+  --color-selected-bg: #fee2e2;
+  --color-selected-text: #7f1d1d;
+  --color-selected-border: #fca5a5;
+  --color-selected-shadow: #ef4444;
+  --color-overlay-bg: rgba(239, 68, 68, 0.45);
+  --color-submit-bg: #dc2626;
+}
+
+[data-theme='dark'] [data-game='elongame'] {
+  --color-selected-bg: #991b1b;
+  --color-selected-text: #fff1f2;
+  --color-selected-border: #ef4444;
+  --color-selected-shadow: #b91c1c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-bg);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  15%  { transform: translateX(-8px); }
+  30%  { transform: translateX(8px); }
+  45%  { transform: translateX(-6px); }
+  60%  { transform: translateX(6px); }
+  75%  { transform: translateX(-3px); }
+  90%  { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.5s ease-in-out 2;
+}

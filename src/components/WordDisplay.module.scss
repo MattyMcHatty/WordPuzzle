@@ -1,0 +1,29 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.word {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  min-height: 40px;
+  color: var(--color-text);
+
+  &.correct   { color: #22c55e; }
+  &.incorrect { color: #ef4444; }
+  &.duplicate { color: #f97316; }
+}
+
+.feedback {
+  font-size: 14px;
+  font-weight: bold;
+  min-height: 20px;
+  color: transparent;
+
+  &.correct   { color: #22c55e; }
+  &.incorrect { color: #ef4444; }
+  &.duplicate { color: #f97316; }
+}

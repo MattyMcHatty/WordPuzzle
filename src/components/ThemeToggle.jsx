@@ -1,33 +1,16 @@
-export default function ThemeToggle({ isDark, onToggle, theme }) {
+import styles from './ThemeToggle.module.scss'
+
+export default function ThemeToggle({ isDark, onToggle }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-      <span style={{ fontSize: '14px', color: theme.textMuted }}>☀</span>
+    <div className={styles.toggle}>
+      <span className={styles.icon}>☀</span>
       <div
+        className={`${styles.track}${isDark ? ` ${styles.active}` : ''}`}
         onClick={onToggle}
-        style={{
-          width: '44px',
-          height: '24px',
-          borderRadius: '12px',
-          backgroundColor: isDark ? '#3b82f6' : theme.border,
-          position: 'relative',
-          cursor: 'pointer',
-          transition: 'background-color 0.2s',
-          flexShrink: 0,
-        }}
       >
-        <div style={{
-          position: 'absolute',
-          top: '3px',
-          left: isDark ? '23px' : '3px',
-          width: '18px',
-          height: '18px',
-          borderRadius: '50%',
-          backgroundColor: '#ffffff',
-          transition: 'left 0.2s',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.3)',
-        }} />
+        <div className={`${styles.thumb}${isDark ? ` ${styles.active}` : ''}`} />
       </div>
-      <span style={{ fontSize: '14px', color: theme.textMuted }}>🌙</span>
+      <span className={styles.icon}>🌙</span>
     </div>
   )
 }

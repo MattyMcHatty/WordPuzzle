@@ -1,19 +1,20 @@
-import { useState, useEffect, useRef } from 'react'
-import './App.css'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
+import styles from './App.module.scss'
 import { generateGrid, checkWord, wordScore } from './utils/game'
-import { themes } from './utils/theme'
 import HomePage from './components/HomePage'
 import ResultsModal from './components/ResultsModal'
 import GameHeader from './components/GameHeader'
 import GameBoard from './components/GameBoard'
+import CountdownOverlay from './components/CountdownOverlay'
 import WordDisplay from './components/WordDisplay'
 import WordActions from './components/WordActions'
+import ElongamePage from './components/ElongamePage'
 
 function App() {
   const [screen, setScreen] = useState('home')
   const [isDark, setIsDark] = useState(false)
   const [grid, setGrid] = useState(Array(25).fill(''))
-  const [timeLeft, setTimeLeft] = useState(30000)
+  const [timeLeft, setTimeLeft] = useState(60000)
   const [startCount, setStartCount] = useState(0)
   const [score, setScore] = useState(0)
   const [typedIndices, setTypedIndices] = useState([])
@@ -23,20 +24,23 @@ function App() {
   const [usedWords, setUsedWords] = useState(new Set())
   const [showResults, setShowResults] = useState(false)
   const [gameHistory, setGameHistory] = useState([])
+  const [elongameHistory, setElongameHistory] = useState([])
+  const [countdown, setCountdown] = useState(null)
   const intervalRef = useRef(null)
   const correctTimeoutRef = useRef(null)
 
-  const [countdown, setCountdown] = useState(null)
-
-  const theme = isDark ? themes.dark : themes.light
   const isCountingDown = countdown !== null
   const gameActive = startCount > 0 && timeLeft > 0
   const currentWord = typedIndices.map(i => grid[i]).join('')
 
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+  }, [isDark])
+
   useEffect(() => {
     if (startCount === 0) return
     clearInterval(intervalRef.current)
-    setTimeLeft(30000)
+    setTimeLeft(60000)
     intervalRef.current = setInterval(() => {
       setTimeLeft(t => {
         if (t <= 10) {
@@ -74,7 +78,7 @@ function App() {
 
   function handleStart() {
     setGrid(Array(25).fill(''))
-    setTimeLeft(30000)
+    setTimeLeft(60000)
     clearTimeout(correctTimeoutRef.current)
     setScore(0)
     setTypedIndices([])
@@ -136,7 +140,7 @@ function App() {
     clearInterval(intervalRef.current)
     clearTimeout(correctTimeoutRef.current)
     setGrid(Array(25).fill(''))
-    setTimeLeft(30000)
+    setTimeLeft(60000)
     setStartCount(0)
     setScore(0)
     setTypedIndices([])
@@ -152,93 +156,61 @@ function App() {
   if (screen === 'home') {
     return (
       <HomePage
-        onSelectGame={() => setScreen('game')}
+        onSelectGame={name => setScreen(name)}
         isDark={isDark}
         onToggleTheme={() => setIsDark(d => !d)}
-        theme={theme}
+      />
+    )
+  }
+
+  if (screen === 'elongame') {
+    return (
+      <ElongamePage
+        onGoHome={() => setScreen('home')}
+        gameHistory={elongameHistory}
+        onGameEnd={entry => setElongameHistory(prev => [entry, ...prev].slice(0, 10))}
       />
     )
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100vh', position: 'relative', backgroundColor: theme.bg }}>
+    <div className={styles.game}>
       {showResults && (
-        <ResultsModal score={score} usedWords={usedWords} onClose={() => setShowResults(false)} theme={theme} gameHistory={gameHistory} />
+        <ResultsModal score={score} usedWords={usedWords} onClose={() => setShowResults(false)} gameHistory={gameHistory} />
       )}
 
-      <button
-        onClick={handleGoHome}
-        style={{
-          position: 'absolute',
-          top: '20px',
-          left: '20px',
-          padding: '8px 16px',
-          fontSize: '14px',
-          fontWeight: '700',
-          backgroundColor: 'transparent',
-          color: theme.textMuted,
-          border: `2px solid ${theme.border}`,
-          borderRadius: '8px',
-          cursor: 'pointer',
-        }}
-      >
-        ← Home
-      </button>
+      <button className={styles.btnHome} onClick={handleGoHome}>← Home</button>
 
-      <GameHeader
-        score={score}
-        timeLeft={timeLeft}
-        isCountingDown={isCountingDown}
-        countdown={countdown}
-        theme={theme}
-      />
+      <GameHeader score={score} timeLeft={timeLeft} />
 
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1, gap: '16px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', width: '352px' }}>
+      <div className={styles.content}>
+        <div className={styles.btnRow}>
           <button
+            className={styles.btnPlay}
             onClick={handleStart}
             disabled={gameActive || isCountingDown}
-            style={{
-              padding: '10px 28px',
-              fontSize: '16px',
-              fontWeight: 'bold',
-              backgroundColor: '#22c55e',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '8px',
-              cursor: (gameActive || isCountingDown) ? 'not-allowed' : 'pointer',
-              opacity: (gameActive || isCountingDown) ? 0.5 : 1,
-            }}
           >
             Play
           </button>
           <button
+            className={styles.btnGiveUp}
             onClick={handleGiveUp}
             disabled={!gameActive || isCountingDown}
-            style={{
-              padding: '10px 28px',
-              fontSize: '16px',
-              fontWeight: 'bold',
-              backgroundColor: '#ef4444',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '8px',
-              cursor: (gameActive && !isCountingDown) ? 'pointer' : 'not-allowed',
-              opacity: (gameActive && !isCountingDown) ? 1 : 0.5,
-            }}
           >
             Give Up
           </button>
         </div>
 
-        <GameBoard
-          grid={grid}
-          typedIndices={typedIndices}
-          gameActive={gameActive}
-          onLetterClick={handleLetterClick}
-          allUsed={startCount > 0 && timeLeft === 0}
-          theme={theme}
-        />
+        <div className={styles.boardWrapper}>
+          <GameBoard
+            grid={grid}
+            typedIndices={typedIndices}
+            gameActive={gameActive}
+            onLetterClick={handleLetterClick}
+            allUsed={startCount > 0 && timeLeft === 0}
+          />
+          {isCountingDown && <CountdownOverlay countdown={countdown} />}
+        </div>
 
         <WordDisplay
           currentWord={currentWord}
@@ -246,7 +218,6 @@ function App() {
           pointsEarned={pointsEarned}
           shaking={shaking}
           onShakeEnd={handleShakeEnd}
-          theme={theme}
         />
 
         <WordActions
